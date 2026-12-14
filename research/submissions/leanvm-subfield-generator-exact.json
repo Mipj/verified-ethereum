@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM g ^ (2^32+1) generates the GF(2^32) subfield: order exactly 2^32-1, Frobenius-32 fixed points exact (formal)",
+  "claim": "Selected theorem SubfieldGenerator.subfield_generator_exact, over the pinned leanVM b813e679 field K = GF(2^64) (formal/lean_vm/LeanVM/Parameters/Field.lean and Generator.lean). Deterministic: no probability. The element h = g ^ (2 ^ 32 + 1), where g is the upstream generator with orderOf g = 2 ^ 64 - 1, has order exactly 2 ^ 32 - 1: h ^ (2 ^ 32 - 1) = 1 since (2^32+1)(2^32-1) = 2^64-1, and if h ^ m = 1 then 2^64-1 = (2^32+1)(2^32-1) divides (2^32+1) * m, so cancelling the positive factor gives 2^32-1 dividing m. Consequently h is fixed by the 32-fold Frobenius (h ^ 2 ^ 32 = h), its powers h ^ i for i < 2 ^ 32 - 1 are pairwise distinct, and a nonzero a : K is fixed by the 32-fold Frobenius exactly when a ^ (2 ^ 32 - 1) = 1. So h generates the multiplicative group of the GF(2^32) subfield of K, whose nonzero elements are exactly the roots of unity of order dividing 2 ^ 32 - 1 (the subfield reading is the standard interpretation of the fixed-point characterization).",
+  "novelty": "Checked 2026-12-14: GitHub code search in MuncleUscles/verified-ethereum for '4294967295' and 'subfield generator' each returned 0 hits ('fixed field' returned 2 hits in unrelated records, neither about a GF(2^32) generator or Frobenius-32 fixed points in K); the 579 credited research records on research@24bf11c contain no subfield-generator, 4294967295, or g ^ (2 ^ 32 statement (grep: no matches); and no open PR title (1000 listed 2026-12-14) names a subfield generator, GF(2^32), or 4294967295 (the subfield titles concern IsInK membership in E, MULFIELD subfield census, and leanPCS subfield confinement). Upstream Generator.lean certifies orderOf g = 2^64-1 and g_ne_zero only; Field.lean proves K.pow_two_pow_sixtyFour but nothing about proper subfields of K. Nearest records: leanvm-e-frobenius (extension-field Frobenius in E) and the author's own open PRs #2066 (primitive root of E) and #2072 (Frobenius orbit of g in K); none states the order of g ^ (2 ^ 32 + 1) or characterizes Frobenius-32 fixed points. This record reuses only the upstream orderOf_g certificate, no credited dependency.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/lean_vm/LeanVM/Parameters/Generator.lean",
+      "relationship": "Pinned upstream orderOf_g certificate (orderOf g = 2^64-1) and g_ne_zero. Says nothing about proper subfields of K or the order of g ^ (2 ^ 32 + 1)."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/lean_vm/LeanVM/Parameters/Field.lean",
+      "relationship": "Pinned upstream field K = GF(2^64) and K.pow_two_pow_sixtyFour. No subfield or Frobenius-32 fixed-point characterization."
+    }
+  ],
+  "research_direction": "leanVM GF(2^64) subfield arithmetic: the exact GF(2^32) subfield generator and Frobenius-32 fixed points of the pinned field K",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/lean_vm/LeanVM/Parameters/Generator.lean",
+        "title": "leanVM Generator.lean at b813e679",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Source of orderOf_g and g_ne_zero imported from the Policy v7 image.",
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this record; file read at that commit on 2026-12-14."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/lean_vm/LeanVM/Parameters/Field.lean",
+        "title": "leanVM Field.lean at b813e679",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Source of the pinned field K imported from the Policy v7 image.",
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this record; file read at that commit on 2026-12-14."
+      }
+    ],
+    "discovery_basis": "That g ^ (2^32+1) generates the GF(2^32) subfield of GF(2^64) is standard finite-field theory; the contribution is pinning it to leanVM's exact generator g and formalizing the exact order, pairwise distinctness of its powers, and the Frobenius-32 fixed-point characterization from the upstream order certificate. Novelty searches are recorded in the novelty field."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-subfield-generator-exact.json",
+    "reproduce": "Run pnp format on both JSON files, then pnp check research/submissions/leanvm-subfield-generator-exact.json. Locally verified 2026-12-14 with Lean 4.36.0: the pinned Statement.Field, FastFields and LeanVM.Parameters.Field/Generator modules compiled from leanVM b813e679 against Mathlib fc4f59e and CompPoly afb9b13, then the bundle source compiled clean (no errors, no warnings, no sorry, no decide) with #print axioms reporting exactly [propext, Classical.choice, Quot.sound]. Hosted preflight (Open-Mathematics-Check) runs the pinned six-checker verification after signing/submission."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0403d2a189dba8a26ae2c9aa37fb4ede84d9a7de",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-authored by Muse Spark in the TOKYO/Muse harness under REYYY's direction: duplicate and territory scouting, statement design, Lean proof, and submission record. The pinned definitions and orderOf_g are leanEthereum's; no credited dependency is reused.",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "TOKYO/Muse"
+    }
+  },
+  "limitations": "This characterizes only the pinned Lean element g in K = GF(2^64): the exact order of h = g ^ (2 ^ 32 + 1), its Frobenius-32 fixedness, pairwise distinctness of its powers below 2 ^ 32 - 1, and the equivalence a ^ 2 ^ 32 = a iff a ^ (2 ^ 32 - 1) = 1 for nonzero a. The reading 'h generates the multiplicative group of the GF(2^32) subfield' is the standard interpretation; no subfield object is constructed and no cardinality count of the fixed field is formalized. Nothing is claimed about other subfields GF(2^d) for d dividing 64, d < 32, or about the extension E."
+}
